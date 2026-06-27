@@ -20,13 +20,13 @@ Then open [http://localhost:8000](http://localhost:8000). Stop the server with `
 - `styles.css` contains the full visual design and responsive layouts.
 - `script.js` handles the footer year, header state, and placeholder links.
 - `preview.mjs` is a tiny local preview server and is not uploaded to the website.
+- `assets/` contains the optimized headshot and original project imagery.
 
 Search the project for `TODO` to find everything that needs personalization:
 
 - Add John's public email address.
 - Add his GitHub profile URL.
 - Add a résumé PDF and link.
-- Optionally add a headshot (the current design intentionally does not require one).
 - Create and add a 1200 × 630 Open Graph image.
 - Link project cards and writing titles as their pages are published.
 

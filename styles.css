@@ -135,8 +135,8 @@ a:focus-visible {
   min-height: calc(100vh - 76px);
   padding-block: 110px 120px;
   align-items: center;
-  gap: 80px;
-  grid-template-columns: minmax(0, 1.55fr) minmax(280px, 0.65fr);
+  gap: 72px;
+  grid-template-columns: minmax(0, 1.28fr) minmax(330px, 0.72fr);
 }
 
 .eyebrow,
@@ -241,13 +241,72 @@ h2 {
   transform: translate(3px, -3px);
 }
 
+.hero-media {
+  position: relative;
+  align-self: center;
+  padding: 0 0 170px 28px;
+}
+
+.portrait-frame {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  background: var(--paper-deep);
+  border: 1px solid var(--line);
+  border-radius: 180px 180px 12px 12px;
+  box-shadow: 0 24px 60px rgba(23, 33, 29, 0.12);
+}
+
+.portrait-frame::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 66%, rgba(15, 25, 20, 0.4));
+  content: "";
+  pointer-events: none;
+}
+
+.portrait-frame img {
+  display: block;
+  width: 100%;
+  height: 460px;
+  object-fit: cover;
+  object-position: center 24%;
+  filter: saturate(0.88) contrast(1.02);
+}
+
+.portrait-frame figcaption {
+  position: absolute;
+  z-index: 2;
+  right: 20px;
+  bottom: 18px;
+  left: 20px;
+  display: flex;
+  justify-content: space-between;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 .now-card {
   position: relative;
+  z-index: 3;
   padding: 28px;
   overflow: hidden;
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--radius);
+  box-shadow: 0 16px 36px rgba(23, 33, 29, 0.1);
+}
+
+.hero-media .now-card {
+  position: absolute;
+  right: -28px;
+  bottom: 0;
+  left: 0;
+  background: rgba(255, 253, 248, 0.93);
+  backdrop-filter: blur(12px);
 }
 
 .now-card::before {
@@ -428,131 +487,95 @@ h2 {
   min-height: 470px;
   overflow: hidden;
   place-items: center;
-  background:
-    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    #1a2923;
-  background-size: 32px 32px;
+  background: #1a2923;
   border-left: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.robot-visual > img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  object-fit: cover;
+  filter: saturate(0.78) contrast(1.06) brightness(0.84);
+}
+
+.robot-visual::after {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(11, 22, 17, 0.08), rgba(11, 22, 17, 0.5)),
+    linear-gradient(90deg, rgba(11, 22, 17, 0.34), transparent 55%);
+  content: "";
 }
 
 .robot-visual > p {
   position: absolute;
+  z-index: 3;
   right: 20px;
   bottom: 12px;
-  color: rgba(255, 255, 255, 0.35);
+  color: rgba(255, 255, 255, 0.62);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.58rem;
   letter-spacing: 0.1em;
 }
 
-.orbit {
-  position: relative;
-  display: grid;
-  width: 310px;
-  height: 310px;
-  border: 1px solid rgba(215, 135, 105, 0.45);
-  border-radius: 50%;
-  place-items: center;
-}
-
-.orbit::after {
-  position: absolute;
-  width: 220px;
-  height: 220px;
-  border: 1px dashed rgba(255, 255, 255, 0.18);
-  border-radius: 50%;
-  content: "";
-}
-
-.robot-core {
-  position: relative;
-  z-index: 2;
-  display: grid;
-  width: 112px;
-  height: 112px;
-  place-items: center;
-  background: #23382f;
-  border: 1px solid #d78769;
-  border-radius: 28px;
-  box-shadow: 0 18px 55px rgba(0, 0, 0, 0.33);
-}
-
-.core-eye {
-  position: absolute;
-  top: 24px;
-  width: 34px;
-  height: 10px;
-  background: #d78769;
-  border-radius: 100px;
-  box-shadow: 0 0 16px rgba(215, 135, 105, 0.65);
-}
-
-.core-label {
-  margin-top: 25px;
-  text-align: center;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-}
-
-.core-label small {
-  color: #89978f;
-  font-size: 0.52rem;
-}
-
-.node {
+.vision-overlay {
   position: absolute;
   z-index: 3;
-  display: grid;
-  min-width: 65px;
-  min-height: 30px;
-  padding: 3px 9px;
-  place-items: center;
-  background: #1a2923;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  border-radius: 100px;
-  color: #cbd3ce;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.6rem;
-  text-transform: uppercase;
+  width: 58%;
+  height: 52%;
+  border: 1px solid rgba(228, 163, 135, 0.72);
 }
 
-.node-vision {
-  top: 11px;
-  left: 34px;
-}
-
-.node-voice {
-  top: 100px;
-  right: -18px;
-}
-
-.node-memory {
-  bottom: 15px;
-  left: 23px;
-}
-
-.signal {
+.focus-corner {
   position: absolute;
-  border: 1px solid rgba(215, 135, 105, 0.14);
-  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  border-color: #e4a387;
 }
 
-.signal-one {
-  width: 390px;
-  height: 390px;
+.focus-top-left {
+  top: -2px;
+  left: -2px;
+  border-top: 3px solid;
+  border-left: 3px solid;
 }
 
-.signal-two {
-  width: 470px;
-  height: 470px;
+.focus-top-right {
+  top: -2px;
+  right: -2px;
+  border-top: 3px solid;
+  border-right: 3px solid;
 }
 
-.signal-three {
-  width: 560px;
-  height: 560px;
+.focus-bottom-left {
+  bottom: -2px;
+  left: -2px;
+  border-bottom: 3px solid;
+  border-left: 3px solid;
+}
+
+.focus-bottom-right {
+  right: -2px;
+  bottom: -2px;
+  border-right: 3px solid;
+  border-bottom: 3px solid;
+}
+
+.visual-readout {
+  position: absolute;
+  right: -1px;
+  bottom: calc(100% + 10px);
+  display: flex;
+  align-items: flex-end;
+  flex-direction: column;
+  gap: 3px;
+  color: rgba(255, 255, 255, 0.8);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.52rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .project-grid {
@@ -563,11 +586,12 @@ h2 {
 
 .project-card {
   position: relative;
-  min-height: 270px;
-  padding: 30px;
+  min-height: 430px;
+  padding: 0;
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--radius);
+  overflow: hidden;
   transition: background 180ms ease, transform 180ms ease;
 }
 
@@ -576,16 +600,34 @@ h2 {
   transform: translateY(-3px);
 }
 
+.project-thumb {
+  display: block;
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  filter: saturate(0.78) contrast(1.03);
+  transition: transform 400ms ease, filter 180ms ease;
+}
+
+.project-card:hover .project-thumb {
+  filter: saturate(0.95) contrast(1.03);
+  transform: scale(1.025);
+}
+
+.project-card-copy {
+  padding: 26px 30px 30px;
+}
+
 .project-card h3 {
   max-width: 270px;
-  margin: 44px 0 18px;
+  margin: 16px 0 14px;
   font-family: Georgia, "Times New Roman", serif;
   font-size: 1.55rem;
   font-weight: 500;
   letter-spacing: -0.02em;
 }
 
-.project-card > p:not(.project-number) {
+.project-card-copy > p:not(.project-number) {
   max-width: 300px;
   color: var(--muted);
   font-size: 0.9rem;
@@ -593,10 +635,18 @@ h2 {
 
 .card-arrow {
   position: absolute;
-  top: 27px;
-  right: 28px;
-  color: var(--accent);
+  z-index: 2;
+  top: 16px;
+  right: 16px;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  background: rgba(247, 243, 234, 0.88);
+  border-radius: 50%;
+  color: var(--accent-dark);
   font-size: 1.25rem;
+  backdrop-filter: blur(8px);
 }
 
 .card-link {
@@ -720,6 +770,10 @@ footer {
     max-width: 560px;
   }
 
+  .hero-media {
+    max-width: 560px;
+  }
+
   .about-grid,
   .contact-inner {
     gap: 55px;
@@ -747,7 +801,7 @@ footer {
   }
 
   .project-card {
-    min-height: 230px;
+    min-height: auto;
   }
 }
 
@@ -771,6 +825,24 @@ footer {
 
   .hero {
     padding-block: 70px 82px;
+  }
+
+  .hero-media {
+    padding: 0 0 170px;
+  }
+
+  .hero-media .now-card {
+    right: -8px;
+    left: 18px;
+  }
+
+  .portrait-frame {
+    margin-right: 20px;
+    border-radius: 160px 160px 10px 10px;
+  }
+
+  .portrait-frame img {
+    height: 430px;
   }
 
   h1 {
@@ -808,33 +880,9 @@ footer {
     min-height: 340px;
   }
 
-  .orbit {
-    width: 245px;
-    height: 245px;
-  }
-
-  .orbit::after {
-    width: 175px;
-    height: 175px;
-  }
-
-  .signal-one {
-    width: 300px;
-    height: 300px;
-  }
-
-  .signal-two {
-    width: 360px;
-    height: 360px;
-  }
-
-  .signal-three {
-    width: 420px;
-    height: 420px;
-  }
-
-  .node-voice {
-    right: -14px;
+  .vision-overlay {
+    width: 62%;
+    height: 50%;
   }
 
   .writing-list article {
